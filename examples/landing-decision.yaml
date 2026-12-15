@@ -1,0 +1,45 @@
+schema: pono.decision.v1
+id: landing-page-architecture-2026-12-14
+context: public_landing
+question: How should the public landing page balance live 3D WebGPU and cold mobile load?
+
+facts:
+  - id: render_wasm_bytes
+    value: 5268894
+    source: stat gallery/public/webgpu-engine/flora_render_web_bg.wasm
+  - id: cold_mobile_webgpu_boot_ms
+    value: 3500
+    source: Live iPhone screenshots showing dark loader at t=3s
+  - id: anon_new_species_requires_api
+    value: true
+    source: cloudflare/src/prompt.js guest_limit=3 and OpenRouter imagegen spend
+
+candidates:
+  - id: scroll_lock_hero
+    label: Lock scroll until WebGPU finishes booting
+    axioms:
+      first_visual_under_500ms: false
+      scroll_never_frozen: false
+      zero_cost_first_click: true
+    properties:
+      - mandatory_3d_boot_wait
+
+  - id: prompt_first_canvas
+    label: Full-screen prompt bar over live WebGPU canvas
+    axioms:
+      first_visual_under_500ms: false
+      scroll_never_frozen: true
+      zero_cost_first_click: false
+    properties:
+      - direct_manipulation
+
+  - id: instant_visual_progressive_webgpu
+    label: Instant <300ms real visual upgrading silently to live WebGPU + static /pricing & /plugins
+    axioms:
+      first_visual_under_500ms: true
+      scroll_never_frozen: true
+      zero_cost_first_click: true
+    properties:
+      - instant_visual_under_500ms
+      - dedicated_static_pricing_and_plugins
+      - long_term_architecture

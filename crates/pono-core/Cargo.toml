@@ -1,0 +1,17 @@
+[package]
+name = "pono-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Formally verified revealed-preference graph solver and anti-sycophancy belief-revision gate for AI agents."
+
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"

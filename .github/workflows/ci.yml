@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --workspace
+      - run: cargo run -p pono-cli -- verify examples/taste-profile.yaml
+      - run: cargo run -p pono-cli -- decide examples/landing-decision.yaml --profile examples/taste-profile.yaml
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build & verify Lean 4 kernel
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean --run Main.lean
+          ! grep -rnE '^\s*(sorry\b|axiom\b)' Pono/

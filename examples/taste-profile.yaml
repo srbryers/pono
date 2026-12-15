@@ -1,0 +1,57 @@
+schema: pono.profile.v1
+owner: sebastian
+
+axioms:
+  - id: no_main_thread_block
+    description: Never block the browser UI thread on heavy geometry, WASM, export, or pixel work.
+    contexts: []
+  - id: no_left_accent_bars
+    description: Never put vertical left-edge accent stripes on nav items, callouts, rows, or cards.
+    contexts: []
+  - id: zero_jargon_for_cold_reader
+    description: Plain everyday language; never expose internal identifiers or jargon to visitors.
+    contexts: []
+  - id: first_visual_under_500ms
+    description: Cold mobile and desktop visitors see a real visual proof within 500ms, never a dark loader.
+    contexts: [public_landing]
+  - id: scroll_never_frozen
+    description: Never silently swallow user scroll gestures on a scrollable marketing page.
+    contexts: [public_landing]
+  - id: zero_cost_first_click
+    description: The primary CTA on `/` must never hit an unauthenticated paywall or paid API wall.
+    contexts: [public_landing]
+
+preferences:
+  - context: global
+    preferred: long_term_architecture
+    dispreferred: fastest_shortcut
+    date: "2026-12-06"
+    reason: Build the clean, scalable foundation from the start instead of temporary band-aids.
+  - context: global
+    preferred: purposeful_motion
+    dispreferred: bare_mount_snap
+    date: "2026-11-25"
+    reason: Interactive surfaces should animate smoothly and honor reduced motion.
+  - context: studio_workspace
+    preferred: direct_manipulation
+    dispreferred: extra_chrome
+    date: "2026-12-14"
+    reason: Every visible slot must earn its place; co-visible paired tasks must not hide the live subject.
+  - context: public_landing
+    preferred: instant_visual_under_500ms
+    dispreferred: mandatory_3d_boot_wait
+    date: "2026-12-14"
+    reason: Cold social traffic bounces on multi-second dark loading screens.
+  - context: public_landing
+    preferred: dedicated_static_pricing_and_plugins
+    dispreferred: webgpu_gated_pricing
+    date: "2026-12-14"
+    reason: Technical directors and buyers should read pricing and plugin specs with zero GPU boot delay.
+
+precedents:
+  - id: prec-2026-12-14-landing
+    date: "2026-12-14"
+    context: public_landing
+    chosen: instant_visual_under_500ms
+    rejected: mandatory_3d_boot_wait
+    reason: Real 5.27 MB WASM cold load left iPhone visitors staring at a dark loader instead of the tree.

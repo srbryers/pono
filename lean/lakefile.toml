@@ -1,0 +1,10 @@
+name = "pono"
+version = "0.1.0"
+defaultTargets = ["Pono", "pono-kernel"]
+
+[[lean_lib]]
+name = "Pono"
+
+[[lean_exe]]
+name = "pono-kernel"
+root = "Main"
